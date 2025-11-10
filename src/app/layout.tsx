@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
 
-const geistSans = Geist({
+const geistSans = {
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
+};
 
-const geistMono = Geist_Mono({
+const geistMono = {
   variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
+};
 
 export const metadata: Metadata = {
   title: "Sistema Eléctrico Interactivo",
@@ -44,11 +37,9 @@ export default function RootLayout({
         >
           Saltar al contenido principal
         </a>
-        <Navigation />
         <main id="main-content" className="relative focus:outline-none">
           {children}
         </main>
-        <Footer />
       </body>
     </html>
   );
